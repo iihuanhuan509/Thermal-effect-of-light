@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光的热效应 - 互动教学页面</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Noto Sans SC', sans-serif;
+      }
+
+      body {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+
+      .container {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .header {
+        text-align: center;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        padding: 40px 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: '☀️';
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 3em;
+        animation: rotate 10s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .nav-pills {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .nav-pill {
+        background: #667eea;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        font-size: 14px;
+      }
+
+      .nav-pill:hover,
+      .nav-pill.active {
+        background: #764ba2;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+      }
+
+      .section {
+        display: none;
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .progress-bar {
+        background: #e0e0e0;
+        height: 10px;
+        border-radius: 5px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        background: linear-gradient(90deg, #ff9a9e, #fecfef);
+        height: 100%;
+        width: 0%;
+        transition: width 0.5s ease;
+        border-radius: 5px;
+      }
+
+      .experiment-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 25px;
+        margin: 20px 0;
+        border-left: 5px solid #667eea;
+        transition: all 0.3s ease;
+      }
+
+      .experiment-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .experiment-demo {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin: 20px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        border: 2px dashed #ddd;
+      }
+
+      .demo-object {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .demo-object.black {
+        background: #333;
+        color: white;
+      }
+
+      .demo-object.white {
+        background: #fff;
+        color: #333;
+        border: 2px solid #ddd;
+      }
+
+      .demo-object.red {
+        background: #ff4757;
+        color: white;
+      }
+
+      .demo-object.blue {
+        background: #3742fa;
+        color: white;
+      }
+
+      .demo-object.heating {
+        animation: heating 2s ease-in-out;
+      }
+
+      @keyframes heating {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+          box-shadow: 0 0 20px rgba(255, 100, 100, 0.8);
+        }
+      }
+
+      .temperature-display {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 10px 0;
+        padding: 10px;
+        background: linear-gradient(90deg, #74b9ff, #0984e3);
+        color: white;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .start-experiment-btn {
+        background: linear-gradient(135deg, #fd79a8, #e84393);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        margin: 10px 5px;
+      }
+
+      .start-experiment-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(232, 67, 147, 0.3);
+      }
+
+      .quiz-container {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        border-radius: 15px;
+        padding: 25px;
+        margin: 20px 0;
+      }
+
+      .quiz-question {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 15px;
+        color: #2d3436;
+      }
+
+      .quiz-option {
+        background: white;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 10px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .quiz-option:hover {
+        border-color: #667eea;
+        background: #f8f9ff;
+      }
+
+      .quiz-option.correct {
+        background: #d4edda;
+        border-color: #28a745;
+        color: #155724;
+      }
+
+      .quiz-option.wrong {
+        background: #f8d7da;
+        border-color: #dc3545;
+        color: #721c24;
+      }
+
+      .achievement-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        color: #8b4513;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        margin: 5px;
+        animation: bounce 0.5s ease;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .solar-heater-designer {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin: 20px 0;
+      }
+
+      .design-panel {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px 0;
+        backdrop-filter: blur(10px);
+      }
+
+      .component-selector {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+
+      .component-option {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid transparent;
+        border-radius: 10px;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        min-width: 120px;
+      }
+
+      .component-option:hover,
+      .component-option.selected {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: white;
+        transform: translateY(-2px);
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .summary-card {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .summary-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .icon {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .melting-animation {
+        animation: melt 3s ease-in-out;
+      }
+
+      @keyframes melt {
+        0% {
+          border-radius: 50%;
+        }
+        100% {
+          border-radius: 0%;
+          transform: scaleY(0.7);
+        }
+      }
+
+      .thermometer {
+        width: 20px;
+        height: 100px;
+        background: #ddd;
+        border-radius: 10px;
+        position: relative;
+        margin: 0 auto;
+      }
+
+      .mercury {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: #ff4757;
+        border-radius: 0 0 10px 10px;
+        transition: height 2s ease;
+      }
+
+      .sun-rays {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2em;
+        animation: shine 2s ease-in-out infinite;
+      }
+
+      @keyframes shine {
+        0%,
+        100% {
+          opacity: 0.6;
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.2);
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <div class="container">
+      <!-- 页面标题 -->
+      <div class="header">
+        <h1>🌞 光的热效应 🌞</h1>
+        <h2>实验设计与教具制作 - 互动教学页面</h2>
+        <p>探索光能转化为热能的奥秘，掌握小学科学教育的核心实验技能</p>
+      </div>
+
+      <!-- 进度条 -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div style="text-align: center; margin-bottom: 20px">
+        <span id="progressText">学习进度: 0%</span>
+        <div id="achievements" style="margin-top: 10px"></div>
+      </div>
+
+      <!-- 导航 -->
+      <div class="nav-pills">
+        <button class="nav-pill active" onclick="showSection('theory')">理论知识</button>
+        <button class="nav-pill" onclick="showSection('experiments')">实验模拟</button>
+        <button class="nav-pill" onclick="showSection('quiz')">互动测试</button>
+        <button class="nav-pill" onclick="showSection('design')">太阳能设计</button>
+        <button class="nav-pill" onclick="showSection('summary')">知识总结</button>
+      </div>
+
+      <!-- 理论知识部分 -->
+      <div id="theory" class="section active">
+        <h2>🔬 光的热效应原理</h2>
+
+        <div class="experiment-card">
+          <h3>💡 基本原理</h3>
+          <p><strong>光照射到物体上也能被物体吸收，并能转化成热。</strong></p>
+          <p>
+            这是一个重要的物理现象，在我们的日常生活中随处可见。比如夏天穿深色衣服会感觉更热，冬天晒太阳会感到温暖等。
+          </p>
+        </div>
+
+        <div class="experiment-card">
+          <h3>🎯 影响因素</h3>
+          <p>物体吸收光的快慢与以下因素有关：</p>
+          <ul>
+            <li><strong>表面积大小：</strong>表面积越大，吸收光的速度越快</li>
+            <li><strong>颜色深浅：</strong>颜色越深，吸收光的速度越快</li>
+            <li><strong>粗糙程度：</strong>表面越粗糙，吸收光的速度越快</li>
+            <li><strong>光的波长：</strong>波长越长，吸收后生热越快</li>
+            <li><strong>光的强度：</strong>光越强，吸收后生热越快</li>
+          </ul>
+        </div>
+
+        <div class="experiment-card">
+          <h3>🌟 实际应用</h3>
+          <p>光的热效应在生活中有广泛应用：</p>
+          <ul>
+            <li>太阳能热水器</li>
+            <li>太阳能发电</li>
+            <li>温室效应</li>
+            <li>服装颜色选择</li>
+          </ul>
+        </div>
+
+        <button class="start-experiment-btn" onclick="completeSection('theory')">完成理论学习 ✅</button>
+      </div>
+
+      <!-- 实验模拟部分 -->
+      <div id="experiments" class="section">
+        <h2>🧪 九大经典实验模拟</h2>
+
+        <!-- 实验一：黑白玻璃杯（一） -->
+        <div class="experiment-card">
+          <h3>实验一：黑白玻璃杯实验（硬币版）</h3>
+          <p><strong>实验原理：</strong>黑色表面比白色表面吸热快，蜡会融化导致硬币掉落</p>
+
+          <div class="experiment-demo">
+            <div class="demo-object black" id="blackCup1">
+              🪙
+              <div class="sun-rays">☀️</div>
+            </div>
+            <div style="font-size: 2em">VS</div>
+            <div class="demo-object white" id="whiteCup1">
+              🪙
+              <div class="sun-rays">☀️</div>
+            </div>
+          </div>
+
+          <div style="text-align: center">
+            <button class="start-experiment-btn" onclick="startExperiment1()">开始实验 🚀</button>
+            <div id="result1" style="margin-top: 10px; font-weight: bold"></div>
+          </div>
+        </div>
+
+        <!-- 实验二：黑白玻璃杯（二） -->
+        <div class="experiment-card">
+          <h3>实验二：黑白玻璃杯实验（温度计版）</h3>
+          <p><strong>实验原理：</strong>通过温度计直接测量黑白杯子的温度变化</p>
+
+          <div class="experiment-demo">
+            <div style="text-align: center">
+              <div class="demo-object black">
+                <div class="thermometer">
+                  <div class="mercury" id="blackMercury" style="height: 20%"></div>
+                </div>
+              </div>
+              <div class="temperature-display" id="blackTemp">20°C</div>
+            </div>
+            <div style="font-size: 2em">VS</div>
+            <div style="text-align: center">
+              <div class="demo-object white">
+                <div class="thermometer">
+                  <div class="mercury" id="whiteMercury" style="height: 20%"></div>
+                </div>
+              </div>
+              <div class="temperature-display" id="whiteTemp">20°C</div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment2()">开始测温实验 🌡️</button>
+        </div>
+
+        <!-- 实验三：黑白温度计 -->
+        <div class="experiment-card">
+          <h3>实验三：黑白布条温度计实验</h3>
+          <p><strong>实验原理：</strong>包裹不同颜色布条的温度计显示不同温度</p>
+
+          <div class="experiment-demo">
+            <div style="text-align: center">
+              <div style="background: #333; padding: 10px; border-radius: 10px; color: white; margin: 10px">
+                黑色布条<br>
+                <span id="blackClothTemp" style="font-size: 1.5em; font-weight: bold">20°C</span>
+              </div>
+            </div>
+            <div style="text-align: center">
+              <div style="background: #fff; padding: 10px; border-radius: 10px; border: 2px solid #ddd; margin: 10px">
+                白色布条<br>
+                <span id="whiteClothTemp" style="font-size: 1.5em; font-weight: bold">20°C</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment3()">开始布条实验 🧵</button>
+        </div>
+
+        <!-- 实验四：黑白纸板 -->
+        <div class="experiment-card">
+          <h3>实验四：黑白纸板触摸实验</h3>
+          <p><strong>实验原理：</strong>用手触摸感受黑白纸板的温度差异</p>
+
+          <div class="experiment-demo">
+            <div class="demo-object black" id="blackPaper">
+              黑纸板<br>
+              <span id="blackPaperTemp">常温</span>
+            </div>
+            <div class="demo-object white" id="whitePaper">
+              白纸板<br>
+              <span id="whitePaperTemp">常温</span>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment4()">开始纸板实验 📄</button>
+        </div>
+
+        <!-- 实验五：黑白冰块 -->
+        <div class="experiment-card">
+          <h3>实验五：黑白冰块融化实验</h3>
+          <p><strong>实验原理：</strong>黑色冰块比白色冰块融化得更快</p>
+
+          <div class="experiment-demo">
+            <div style="text-align: center">
+              <div class="demo-object black" id="blackIce">🧊<br>黑冰</div>
+              <div id="blackIceStatus">固体状态</div>
+            </div>
+            <div style="text-align: center">
+              <div class="demo-object white" id="whiteIce">🧊<br>白冰</div>
+              <div id="whiteIceStatus">固体状态</div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment5()">开始融化实验 ❄️</button>
+        </div>
+
+        <!-- 实验六：异色雪实验 -->
+        <div class="experiment-card">
+          <h3>实验六：纯净雪与脏雪对比实验</h3>
+          <p><strong>实验原理：</strong>含有泥土的脏雪（接近黑色）比纯净雪融化更快</p>
+
+          <div class="experiment-demo">
+            <div style="text-align: center">
+              <div style="background: #444; color: white; padding: 15px; border-radius: 10px" id="dirtySnow">
+                🌨️ + 🟤<br>脏雪
+              </div>
+              <div id="dirtySnowStatus">完整状态</div>
+            </div>
+            <div style="text-align: center">
+              <div style="background: #fff; border: 2px solid #ddd; padding: 15px; border-radius: 10px" id="cleanSnow">
+                🌨️<br>纯净雪
+              </div>
+              <div id="cleanSnowStatus">完整状态</div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment6()">开始雪花实验 ❄️</button>
+        </div>
+
+        <!-- 实验七：黑白水实验 -->
+        <div class="experiment-card">
+          <h3>实验七：黑白水热胀冷缩实验</h3>
+          <p><strong>实验原理：</strong>黑色水受热膨胀更快，在细管中上升更明显</p>
+
+          <div class="experiment-demo">
+            <div style="text-align: center">
+              <div style="background: #333; color: white; padding: 10px; border-radius: 10px; position: relative">
+                黑水<br>
+                <div style="width: 10px; height: 60px; background: #ddd; margin: 10px auto; position: relative">
+                  <div id="blackWaterLevel" style="
+                      position: absolute;
+                      bottom: 0;
+                      width: 100%;
+                      background: #333;
+                      height: 20px;
+                      transition: height 2s ease;
+                    "></div>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: center">
+              <div style="background: #fff; border: 2px solid #ddd; padding: 10px; border-radius: 10px">
+                白水<br>
+                <div style="width: 10px; height: 60px; background: #ddd; margin: 10px auto; position: relative">
+                  <div id="whiteWaterLevel" style="
+                      position: absolute;
+                      bottom: 0;
+                      width: 100%;
+                      background: #fff;
+                      border: 1px solid #ccc;
+                      height: 20px;
+                      transition: height 2s ease;
+                    "></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment7()">开始水位实验 💧</button>
+        </div>
+
+        <!-- 实验八：红蓝玻璃泡温度计 -->
+        <div class="experiment-card">
+          <h3>实验八：红蓝滤光片温度计实验</h3>
+          <p><strong>实验原理：</strong>不同颜色的滤光片透过不同波长的光，产生不同的热效应</p>
+
+          <div class="experiment-demo">
+            <div style="text-align: center">
+              <div class="demo-object red">
+                红色滤片<br>
+                <span id="redFilterTemp" style="font-size: 1.2em">20°C</span>
+              </div>
+            </div>
+            <div style="text-align: center">
+              <div class="demo-object blue">
+                蓝色滤片<br>
+                <span id="blueFilterTemp" style="font-size: 1.2em">20°C</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment8()">开始滤光实验 🌈</button>
+          <div id="filterResult" style="margin-top: 10px; font-weight: bold; text-align: center"></div>
+        </div>
+
+        <!-- 实验九：黑白泡沫塑料 -->
+        <div class="experiment-card">
+          <h3>实验九：泡沫塑料红外线实验</h3>
+          <p><strong>实验原理：</strong>黑色字迹在红外线照射下比白色区域融化更快</p>
+
+          <div class="experiment-demo">
+            <div style="background: #f0f0f0; padding: 20px; border-radius: 10px; text-align: center; position: relative">
+              <div id="foamBoard" style="font-size: 2em; font-weight: bold; color: #333">
+                泡沫板上的<span style="color: black; background: black; color: white; padding: 2px 5px">黑字</span>
+              </div>
+              <div style="margin-top: 10px"><span style="font-size: 1.5em">💡</span> 红外线灯照射中...</div>
+            </div>
+          </div>
+
+          <button class="start-experiment-btn" onclick="startExperiment9()">开始红外线实验 🔴</button>
+          <div id="foamResult" style="margin-top: 10px; font-weight: bold; text-align: center"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px">
+          <button class="start-experiment-btn" onclick="completeSection('experiments')" style="font-size: 18px; padding: 15px 30px">
+            完成所有实验 🎉
+          </button>
+        </div>
+      </div>
+
+      <!-- 互动测试部分 -->
+      <div id="quiz" class="section">
+        <h2>🎯 知识检测与互动游戏</h2>
+
+        <div class="quiz-container">
+          <h3>📝 选择题测试</h3>
+
+          <div id="question1" class="quiz-question">1. 在相同光照条件下，哪种颜色的物体吸热最快？</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">A. 白色</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">B. 红色</div>
+          <div class="quiz-option" onclick="selectOption(this, true)">C. 黑色</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">D. 蓝色</div>
+        </div>
+
+        <div class="quiz-container">
+          <div class="quiz-question">2. 影响物体吸收光热的因素不包括以下哪一项？</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">A. 表面积大小</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">B. 颜色深浅</div>
+          <div class="quiz-option" onclick="selectOption(this, true)">C. 物体重量</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">D. 表面粗糙程度</div>
+        </div>
+
+        <div class="quiz-container">
+          <div class="quiz-question">3. 为什么夏天穿浅色衣服比较凉快？</div>
+          <div class="quiz-option" onclick="selectOption(this, true)">A. 浅色衣服反射光线，吸热少</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">B. 浅色衣服比较薄</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">C. 浅色衣服透气性好</div>
+          <div class="quiz-option" onclick="selectOption(this, false)">D. 浅色衣服材质特殊</div>
+        </div>
+
+        <div class="quiz-container">
+          <h3>🎮 拖拽匹配游戏</h3>
+          <p>请将左侧的现象与右侧的原理进行匹配：</p>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 20px">
+            <div style="flex: 1; margin-right: 20px">
+              <h4>生活现象</h4>
+              <div class="quiz-option" draggable="true" ondragstart="drag(event)" id="phenomenon1">
+                夏天汽车停在阳光下很烫
+              </div>
+              <div class="quiz-option" draggable="true" ondragstart="drag(event)" id="phenomenon2">
+                雪地里的脏雪先融化
+              </div>
+              <div class="quiz-option" draggable="true" ondragstart="drag(event)" id="phenomenon3">
+                太阳能热水器效果好
+              </div>
+            </div>
+
+            <div style="flex: 1">
+              <h4>科学原理</h4>
+              <div class="quiz-option" ondrop="drop(event)" ondragover="allowDrop(event)" id="principle1" data-match="phenomenon3">
+                利用光的热效应加热水
+              </div>
+              <div class="quiz-option" ondrop="drop(event)" ondragover="allowDrop(event)" id="principle2" data-match="phenomenon2">
+                深色物体吸热快
+              </div>
+              <div class="quiz-option" ondrop="drop(event)" ondragover="allowDrop(event)" id="principle3" data-match="phenomenon1">
+                金属表面吸收阳光转化为热
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="start-experiment-btn" onclick="completeSection('quiz')">完成测试 📊</button>
+      </div>
+
+      <!-- 太阳能热水器设计部分 -->
+      <div id="design" class="section">
+        <div class="solar-heater-designer">
+          <h2>🏠 设计你的太阳能热水器</h2>
+          <p>运用光的热效应原理，设计一个高效的箱式太阳能热水器！</p>
+
+          <div class="design-panel">
+            <h3>第一步：选择集热板颜色</h3>
+            <div class="component-selector">
+              <div class="component-option" onclick="selectComponent('collector', 'black')">
+                <div style="width: 60px; height: 40px; background: #333; margin: 0 auto 10px; border-radius: 5px"></div>
+                <div>黑色集热板</div>
+                <div style="font-size: 12px">吸热效率：★★★★★</div>
+              </div>
+              <div class="component-option" onclick="selectComponent('collector', 'dark-blue')">
+                <div style="width: 60px; height: 40px; background: #1e3d59; margin: 0 auto 10px; border-radius: 5px"></div>
+                <div>深蓝集热板</div>
+                <div style="font-size: 12px">吸热效率：★★★★☆</div>
+              </div>
+              <div class="component-option" onclick="selectComponent('collector', 'silver')">
+                <div style="width: 60px; height: 40px; background: #c0c0c0; margin: 0 auto 10px; border-radius: 5px"></div>
+                <div>银色集热板</div>
+                <div style="font-size: 12px">吸热效率：★★☆☆☆</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="design-panel">
+            <h3>第二步：选择保温层材料</h3>
+            <div class="component-selector">
+              <div class="component-option" onclick="selectComponent('insulation', 'foam')">
+                <div>🟡 泡沫保温</div>
+                <div style="font-size: 12px">保温效果：★★★★☆</div>
+              </div>
+              <div class="component-option" onclick="selectComponent('insulation', 'mineral-wool')">
+                <div>🟫 矿物棉</div>
+                <div style="font-size: 12px">保温效果：★★★★★</div>
+              </div>
+              <div class="component-option" onclick="selectComponent('insulation', 'cotton')">
+                <div>⚪ 棉花</div>
+                <div style="font-size: 12px">保温效果：★★★☆☆</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="design-panel">
+            <h3>第三步：选择透明盖板</h3>
+            <div class="component-selector">
+              <div class="component-option" onclick="selectComponent('cover', 'double-glass')">
+                <div>🔲🔲 双层玻璃</div>
+                <div style="font-size: 12px">保温效果：★★★★★</div>
+              </div>
+              <div class="component-option" onclick="selectComponent('cover', 'single-glass')">
+                <div>🔲 单层玻璃</div>
+                <div style="font-size: 12px">保温效果：★★★☆☆</div>
+              </div>
+              <div class="component-option" onclick="selectComponent('cover', 'plastic')">
+                <div>📄 塑料薄膜</div>
+                <div style="font-size: 12px">保温效果：★★☆☆☆</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="design-panel">
+            <h3>你的设计方案</h3>
+            <div id="designSummary" style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 10px; margin: 10px 0">
+              <div>集热板：<span id="selectedCollector">请选择</span></div>
+              <div>保温层：<span id="selectedInsulation">请选择</span></div>
+              <div>盖板：<span id="selectedCover">请选择</span></div>
+              <div style="margin-top: 10px">
+                <strong>预计效率：<span id="efficiency">0</span>%</strong>
+              </div>
+            </div>
+
+            <button class="start-experiment-btn" onclick="testDesign()" style="background: rgba(255, 255, 255, 0.2); color: white; border: 2px solid white">
+              测试设计效果 🧪
+            </button>
+
+            <div id="testResult" style="margin-top: 15px; font-weight: bold"></div>
+          </div>
+        </div>
+
+        <button class="start-experiment-btn" onclick="completeSection('design')">完成设计挑战 🏆</button>
+      </div>
+
+      <!-- 知识总结部分 -->
+      <div id="summary" class="section">
+        <h2>📚 知识点总结</h2>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="icon">🔬</div>
+            <h3>核心原理</h3>
+            <p>光能转化为热能，不同材料吸收效率不同</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="icon">🎨</div>
+            <h3>颜色影响</h3>
+            <p>深色吸热快，浅色反射多，黑色效果最佳</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="icon">📏</div>
+            <h3>表面积效应</h3>
+            <p>表面积越大，接触光线越多，吸热越快</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="icon">🌊</div>
+            <h3>粗糙度影响</h3>
+            <p>粗糙表面比光滑表面吸收光线更充分</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="icon">🌈</div>
+            <h3>光的特性</h3>
+            <p>波长越长、强度越大，热效应越明显</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="icon">🏡</div>
+            <h3>实际应用</h3>
+            <p>太阳能设备、建筑设计、服装选择等</p>
+          </div>
+        </div>
+
+        <div class="experiment-card">
+          <h3>🎓 教学要点总结</h3>
+          <ul>
+            <li><strong>实验设计原则：</strong>控制变量，对比鲜明，现象明显</li>
+            <li><strong>教具制作要求：</strong>安全可靠，操作简便，可重复使用</li>
+            <li><strong>创新思维培养：</strong>鼓励学生自主探究，提出假设，验证结论</li>
+            <li><strong>科学素养提升：</strong>理论联系实际，培养观察分析能力</li>
+          </ul>
+        </div>
+
+        <div class="experiment-card">
+          <h3>💡 拓展思考</h3>
+          <ol>
+            <li>如何改进现有实验方案，使现象更加明显？</li>
+            <li>还有哪些生活现象可以用光的热效应来解释？</li>
+            <li>如何将这些实验应用到小学科学课堂中？</li>
+            <li>怎样引导小学生进行科学探究？</li>
+          </ol>
+        </div>
+
+        <button class="start-experiment-btn" onclick="completeSection('summary')">完成学习总结 🎉</button>
+      </div>
+    </div>
+
+    <script>
+      // 全局变量
+      let progress = 0;
+      let completedSections = new Set();
+      let achievements = [];
+      let designComponents = {
+        collector: null,
+        insulation: null,
+        cover: null,
+      };
+
+      // 显示指定部分
+      function showSection(sectionId) {
+        // 隐藏所有部分
+        document.querySelectorAll('.section').forEach((section) => {
+          section.classList.remove('active');
+        });
+
+        // 显示指定部分
+        document.getElementById(sectionId).classList.add('active');
+
+        // 更新导航状态
+        document.querySelectorAll('.nav-pill').forEach((pill) => {
+          pill.classList.remove('active');
+        });
+        event.target.classList.add('active');
+      }
+
+      // 完成某个部分
+      function completeSection(sectionId) {
+        if (!completedSections.has(sectionId)) {
+          completedSections.add(sectionId);
+          updateProgress();
+          addAchievement(getSectionAchievement(sectionId));
+        }
+      }
+
+      // 更新进度
+      function updateProgress() {
+        progress = (completedSections.size / 5) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+        document.getElementById('progressText').textContent = `学习进度: ${Math.round(progress)}%`;
+
+        if (progress === 100) {
+          addAchievement('🏆 学习大师 - 完成全部内容！');
+        }
+      }
+
+      // 添加成就
+      function addAchievement(text) {
+        if (!achievements.includes(text)) {
+          achievements.push(text);
+          const badge = document.createElement('span');
+          badge.className = 'achievement-badge';
+          badge.textContent = text;
+          document.getElementById('achievements').appendChild(badge);
+        }
+      }
+
+      // 获取部分对应的成就
+      function getSectionAchievement(sectionId) {
+        const achievements = {
+          theory: '📖 理论专家 - 掌握基础原理',
+          experiments: '🧪 实验达人 - 完成所有实验',
+          quiz: '🎯 测试高手 - 通过知识检测',
+          design: '🏗️ 设计师 - 完成太阳能设计',
+          summary: '📚 总结大师 - 完成知识梳理',
+        };
+        return achievements[sectionId] || '🎉 完成任务';
+      }
+
+      // 实验一：黑白玻璃杯（硬币版）
+      function startExperiment1() {
+        const blackCup = document.getElementById('blackCup1');
+        const whiteCup = document.getElementById('whiteCup1');
+        const result = document.getElementById('result1');
+
+        blackCup.classList.add('heating');
+        whiteCup.classList.add('heating');
+
+        setTimeout(() => {
+          blackCup.innerHTML = '💧 蜡融化<br>硬币掉落';
+          result.textContent = '实验结果：黑色杯面硬币先掉落！';
+          result.style.color = '#e17055';
+        }, 2000);
+
+        setTimeout(() => {
+          whiteCup.innerHTML = '🪙 硬币还在';
+          result.textContent += ' 白色杯面硬币仍然粘着。';
+        }, 3000);
+      }
+
+      // 实验二：黑白玻璃杯（温度计版）
+      function startExperiment2() {
+        let blackTemp = 20;
+        let whiteTemp = 20;
+
+        const interval = setInterval(() => {
+          blackTemp += 2;
+          whiteTemp += 1;
+
+          document.getElementById('blackTemp').textContent = blackTemp + '°C';
+          document.getElementById('whiteTemp').textContent = whiteTemp + '°C';
+          document.getElementById('blackMercury').style.height = Math.min((blackTemp - 15) * 2, 80) + '%';
+          document.getElementById('whiteMercury').style.height = Math.min((whiteTemp - 15) * 2, 80) + '%';
+
+          if (blackTemp >= 35) {
+            clearInterval(interval);
+            addAchievement('🌡️ 温度观察员 - 完成温度测量');
+          }
+        }, 500);
+      }
+
+      // 实验三：黑白布条温度计
+      function startExperiment3() {
+        let blackTemp = 20;
+        let whiteTemp = 20;
+
+        const interval = setInterval(() => {
+          blackTemp += 3;
+          whiteTemp += 1.5;
+
+          document.getElementById('blackClothTemp').textContent = blackTemp + '°C';
+          document.getElementById('whiteClothTemp').textContent = whiteTemp + '°C';
+
+          if (blackTemp >= 40) {
+            clearInterval(interval);
+            addAchievement('🧵 布料专家 - 观察布条实验');
+          }
+        }, 600);
+      }
+
+      // 实验四：黑白纸板
+      function startExperiment4() {
+        const blackPaper = document.getElementById('blackPaper');
+        const whitePaper = document.getElementById('whitePaper');
+
+        blackPaper.classList.add('heating');
+        whitePaper.classList.add('heating');
+
+        setTimeout(() => {
+          document.getElementById('blackPaperTemp').textContent = '很烫！';
+          document.getElementById('blackPaperTemp').style.color = '#e17055';
+        }, 1500);
+
+        setTimeout(() => {
+          document.getElementById('whitePaperTemp').textContent = '微温';
+          document.getElementById('whitePaperTemp').style.color = '#0984e3';
+          addAchievement('📄 触感测试员 - 感受温度差异');
+        }, 2500);
+      }
+
+      // 实验五：黑白冰块
+      function startExperiment5() {
+        const blackIce = document.getElementById('blackIce');
+        const whiteIce = document.getElementById('whiteIce');
+
+        setTimeout(() => {
+          blackIce.classList.add('melting-animation');
+          blackIce.innerHTML = '💧<br>融化中';
+          document.getElementById('blackIceStatus').textContent = '开始融化...';
+        }, 1000);
+
+        setTimeout(() => {
+          blackIce.innerHTML = '💧💧<br>大部分融化';
+          document.getElementById('blackIceStatus').textContent = '融化加速';
+        }, 2500);
+
+        setTimeout(() => {
+          whiteIce.classList.add('melting-animation');
+          whiteIce.innerHTML = '🧊💧<br>开始融化';
+          document.getElementById('whiteIceStatus').textContent = '缓慢融化中...';
+          addAchievement('❄️ 冰雪专家 - 观察融化过程');
+        }, 4000);
+      }
+
+      // 实验六：异色雪实验
+      function startExperiment6() {
+        setTimeout(() => {
+          document.getElementById('dirtySnow').style.transform = 'scaleY(0.8)';
+          document.getElementById('dirtySnowStatus').textContent = '快速融化中...';
+        }, 1000);
+
+        setTimeout(() => {
+          document.getElementById('dirtySnow').innerHTML = '💧 + 🟤<br>泥水';
+          document.getElementById('dirtySnowStatus').textContent = '已大部分融化';
+        }, 2500);
+
+        setTimeout(() => {
+          document.getElementById('cleanSnowStatus').textContent = '仍基本完整';
+          addAchievement('🌨️ 雪花观察家 - 对比不同雪的融化');
+        }, 3500);
+      }
+
+      // 实验七：黑白水实验
+      function startExperiment7() {
+        setTimeout(() => {
+          document.getElementById('blackWaterLevel').style.height = '40px';
+        }, 1000);
+
+        setTimeout(() => {
+          document.getElementById('blackWaterLevel').style.height = '50px';
+          document.getElementById('whiteWaterLevel').style.height = '25px';
+          addAchievement('💧 液体专家 - 观察热胀冷缩');
+        }, 2500);
+      }
+
+      // 实验八：红蓝滤光片
+      function startExperiment8() {
+        let redTemp = 20;
+        let blueTemp = 20;
+
+        const interval = setInterval(() => {
+          redTemp += 2.5; // 红光波长长，热效应强
+          blueTemp += 1.5; // 蓝光波长短，热效应弱
+
+          document.getElementById('redFilterTemp').textContent = redTemp + '°C';
+          document.getElementById('blueFilterTemp').textContent = blueTemp + '°C';
+
+          if (redTemp >= 35) {
+            clearInterval(interval);
+            document.getElementById('filterResult').textContent =
+              '实验结果：红色滤光片温度升高更快！这是因为红光波长较长，热效应更强。';
+            document.getElementById('filterResult').style.color = '#e17055';
+            addAchievement('🌈 光谱专家 - 探索不同波长的热效应');
+          }
+        }, 500);
+      }
+
+      // 实验九：泡沫塑料红外线
+      function startExperiment9() {
+        const foamBoard = document.getElementById('foamBoard');
+
+        setTimeout(() => {
+          foamBoard.innerHTML =
+            '泡沫板上的<span style="color: black; background: black; color: white; padding: 2px 5px; transform: scaleY(0.5); display: inline-block;">黑字融化</span>';
+        }, 2000);
+
+        setTimeout(() => {
+          document.getElementById('foamResult').textContent = '黑色字迹处泡沫快速融化内凹，白色区域基本不变！';
+          document.getElementById('foamResult').style.color = '#e17055';
+          addAchievement('🔴 红外线专家 - 理解特殊光源的热效应');
+        }, 3000);
+      }
+
+      // 选择题功能
+      function selectOption(element, isCorrect) {
+        // 移除所有选项的状态
+        const container = element.parentElement;
+        container.querySelectorAll('.quiz-option').forEach((option) => {
+          option.classList.remove('correct', 'wrong');
+          option.style.pointerEvents = 'none';
+        });
+
+        // 设置当前选项状态
+        if (isCorrect) {
+          element.classList.add('correct');
+          addAchievement('✅ 答题正确');
+        } else {
+          element.classList.add('wrong');
+          // 显示正确答案
+          container.querySelectorAll('.quiz-option').forEach((option) => {
+            if (option.onclick.toString().includes('true')) {
+              option.classList.add('correct');
+            }
+          });
+        }
+      }
+
+      // 拖拽功能
+      function allowDrop(ev) {
+        ev.preventDefault();
+      }
+
+      function drag(ev) {
+        ev.dataTransfer.setData('text', ev.target.id);
+      }
+
+      function drop(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData('text');
+        const draggedElement = document.getElementById(data);
+        const dropTarget = ev.target;
+
+        if (dropTarget.dataset.match === data) {
+          dropTarget.style.background = '#d4edda';
+          dropTarget.style.border = '2px solid #28a745';
+          draggedElement.style.background = '#d4edda';
+          draggedElement.style.border = '2px solid #28a745';
+          addAchievement('🎯 配对成功');
+        } else {
+          dropTarget.style.background = '#f8d7da';
+          dropTarget.style.border = '2px solid #dc3545';
+          setTimeout(() => {
+            dropTarget.style.background = '';
+            dropTarget.style.border = '2px solid #ddd';
+          }, 1000);
+        }
+      }
+
+      // 太阳能热水器设计
+      function selectComponent(type, value) {
+        designComponents[type] = value;
+
+        // 更新选中状态
+        const container = event.target.closest('.design-panel');
+        container.querySelectorAll('.component-option').forEach((option) => {
+          option.classList.remove('selected');
+        });
+        event.target.classList.add('selected');
+
+        // 更新设计总结
+        updateDesignSummary();
+      }
+
+      function updateDesignSummary() {
+        const names = {
+          black: '黑色集热板',
+          'dark-blue': '深蓝集热板',
+          silver: '银色集热板',
+          foam: '泡沫保温',
+          'mineral-wool': '矿物棉',
+          cotton: '棉花',
+          'double-glass': '双层玻璃',
+          'single-glass': '单层玻璃',
+          plastic: '塑料薄膜',
+        };
+
+        document.getElementById('selectedCollector').textContent = designComponents.collector
+          ? names[designComponents.collector]
+          : '请选择';
+        document.getElementById('selectedInsulation').textContent = designComponents.insulation
+          ? names[designComponents.insulation]
+          : '请选择';
+        document.getElementById('selectedCover').textContent = designComponents.cover
+          ? names[designComponents.cover]
+          : '请选择';
+
+        // 计算效率
+        calculateEfficiency();
+      }
+
+      function calculateEfficiency() {
+        let efficiency = 0;
+
+        // 集热板效率
+        if (designComponents.collector === 'black') efficiency += 40;
+        else if (designComponents.collector === 'dark-blue') efficiency += 30;
+        else if (designComponents.collector === 'silver') efficiency += 15;
+
+        // 保温层效率
+        if (designComponents.insulation === 'mineral-wool') efficiency += 25;
+        else if (designComponents.insulation === 'foam') efficiency += 20;
+        else if (designComponents.insulation === 'cotton') efficiency += 10;
+
+        // 盖板效率
+        if (designComponents.cover === 'double-glass') efficiency += 25;
+        else if (designComponents.cover === 'single-glass') efficiency += 15;
+        else if (designComponents.cover === 'plastic') efficiency += 5;
+
+        document.getElementById('efficiency').textContent = efficiency;
+      }
+
+      function testDesign() {
+        const efficiency = parseInt(document.getElementById('efficiency').textContent);
+        const result = document.getElementById('testResult');
+
+        if (efficiency >= 80) {
+          result.innerHTML = '🏆 优秀设计！您的太阳能热水器效率很高，可以快速加热水温！';
+          result.style.color = '#00b894';
+          addAchievement('🏆 设计大师 - 创造高效太阳能设备');
+        } else if (efficiency >= 60) {
+          result.innerHTML = '👍 良好设计！效果不错，还有改进空间。';
+          result.style.color = '#fdcb6e';
+          addAchievement('👍 设计师 - 完成基础设计');
+        } else if (efficiency >= 30) {
+          result.innerHTML = '⚠️ 需要改进！建议选择黑色集热板和更好的保温材料。';
+          result.style.color = '#e17055';
+        } else {
+          result.innerHTML = '❌ 效率太低！请重新选择组件。';
+          result.style.color = '#d63031';
+        }
+      }
+
+      // 初始化页面
+      window.onload = function () {
+        updateProgress();
+        addAchievement('🎉 欢迎学习光的热效应！');
+      };
+    </script>
+  
+
+</body></html>
